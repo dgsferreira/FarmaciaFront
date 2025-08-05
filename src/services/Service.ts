@@ -1,0 +1,39 @@
+/* eslint-disable @typescript-eslint/no-unsafe-function-type */
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "https://farmacianest.onrender.com",
+});
+
+export const buscar = async (
+  url: string,
+  setDados: Function,
+  header: object
+) => {
+  const resposta = await api.get(url, header);
+  setDados(resposta.data);
+};
+
+export const cadastrar = async (
+  url: string,
+  dados: object,
+  setDados: Function,
+  header: object
+) => {
+  const resposta = await api.post(url, dados, header);
+  setDados(resposta.data);
+};
+
+export const atualizar = async (
+  url: string,
+  dados: object,
+  setDados: Function,
+  header: object
+) => {
+  const resposta = await api.put(url, dados, header);
+  setDados(resposta.data);
+};
+
+export const deletar = async (url: string) => {
+  await api.delete(url);
+};
